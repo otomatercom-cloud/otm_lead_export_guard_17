@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- <menuitem groups="..."> on -u only ADDS groups; it never removes an old
+         one, so a menu could silently keep an earlier release's group (e.g.
+         "Approvals" kept showing to every staff member). These records SET
+         the groups exactly, on every install/update. Keep in sync with the
+         menuitems in views/export_guard_views.xml. -->
+    <record id="menu_lead_export_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('otm_lead_export_guard.group_lead_export'),ref('otm_lead_export_guard.group_lead_export_approver'),ref('otm_lead_export_guard.group_lead_export_admin')])]"/>
+    </record>
+    <record id="menu_lead_export_request" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('otm_lead_export_guard.group_lead_export')])]"/>
+    </record>
+    <record id="menu_lead_export_requests" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('otm_lead_export_guard.group_lead_export'),ref('otm_lead_export_guard.group_lead_export_approver'),ref('otm_lead_export_guard.group_lead_export_admin')])]"/>
+    </record>
+    <record id="menu_lead_export_approvals" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('otm_lead_export_guard.group_lead_export_approver')])]"/>
+    </record>
+    <record id="menu_lead_export_approvers" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('otm_lead_export_guard.group_lead_export_admin')])]"/>
+    </record>
+    <record id="menu_lead_export_access" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('otm_lead_export_guard.group_lead_export_admin')])]"/>
+    </record>
+    <record id="menu_lead_export_log" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('otm_lead_export_guard.group_lead_export_admin')])]"/>
+    </record>
+</odoo>

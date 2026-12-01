@@ -1,6 +1,6 @@
 {
     'name': 'Lead Export Guard',
-    'version': '17.0.1.3.3',
+    'version': '17.0.1.3.4',
     'summary': 'Blocks lead export for everyone except a code-approved, '
                 'time-limited unlock granted by a Director. Logs every step.',
     'author': 'Otomater',
@@ -18,6 +18,7 @@
         'views/export_enter_code_wizard_views.xml',
         'views/export_guard_views.xml',
         'views/res_config_settings_views.xml',
+        'data/menu_groups.xml',
     ],
     'post_init_hook': 'post_init_hook',
     'uninstall_hook': 'uninstall_hook',
