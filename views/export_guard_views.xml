@@ -3,6 +3,9 @@
     <record id="view_users_export_access_list" model="ir.ui.view">
         <field name="name">res.users.export.access.list</field>
         <field name="model">res.users</field>
+        <!-- high number = never the default list for res.users (it was being
+             picked in the group form's "Add: Users" dialog) -->
+        <field name="priority">99</field>
         <field name="arch" type="xml">
             <tree editable="bottom" create="0" delete="0">
                 <field name="name" readonly="1"/>

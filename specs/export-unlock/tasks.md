@@ -66,3 +66,4 @@ the file it touches.
 - [x] T26 — real Odoo 17 + Postgres 16 rig: fresh install, `-u` upgrade from 1.1.0, e2e matrix (menus per role, request, approve, wrong x3 lock, unlock window, expiry, cron, approver sync) — 35/35 pass
 - [x] T27 — Lead Export Admin group, role-change guard, 17.0.1.3.0 migration (strips Settings from menus), 18/18 role checks + 35/35 flow checks on fresh install and upgrade
 - [x] T28 — real-browser (Playwright) checks: Approvals dialog, Reveal Code, list refresh, requester Enter Code -> Unlocked; fixes: row-click popup (no_open), "Please click on the save button first" (wizard created+saved before showing, server action), request display name
+- [x] T29 — menu groups pinned exactly (data/menu_groups.xml); Export Access list priority 99; allow_settings_assign override; browser-tested group assignment as Lead Admin (ok), Settings-only (blocked), override on (ok)

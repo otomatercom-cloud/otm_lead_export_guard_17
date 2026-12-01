@@ -24,7 +24,8 @@ class ResUsers(models.Model):
     # Settings access (base.group_system) is NOT enough: some people need
     # Settings but must not control export approvals. Only a Lead Export
     # Admin may. Bootstrap: while nobody holds the group, a Settings user
-    # may assign it so the module can never be locked out.
+    # may assign it so the module can never be locked out (see also the
+    # allow_settings_assign system parameter below).
     @api.model
     def _otm_actor_may_manage_export_roles(self):
         user = self.env.user
@@ -33,8 +34,16 @@ class ResUsers(models.Model):
         if user.has_group(ADMIN):
             return True
         grp = self.env.ref(ADMIN)
+        if not user.has_group('base.group_system'):
+            return False
         nobody = not self.env['res.users'].sudo().search_count([('groups_id', 'in', grp.id)])
-        return nobody and user.has_group('base.group_system')
+        # Deliberate, visible escape hatch for the owner when no Lead Export
+        # Admin account is usable: Settings > Technical > System Parameters,
+        # key `otm_lead_export_guard.allow_settings_assign` = 1, then back to
+        # 0 / delete it afterwards. Off by default.
+        override = self.env['ir.config_parameter'].sudo().get_param(
+            'otm_lead_export_guard.allow_settings_assign', '0') in ('1', 'True', 'true')
+        return nobody or override
 
     def _otm_guarded_ids(self):
         return {self.env.ref(x).id for x in GUARDED}

@@ -157,3 +157,10 @@ on them — correct me if any is wrong and I'll adjust.
    lock-out). A Lead Admin without Settings can toggle Export Access and
    manage Approvers but cannot edit users generally; promoting another
    Lead Admin needs someone with both Settings and Lead Export Admin.
+10. **Owner escape hatch.** If the owner logs in as a Settings user who is not
+   a Lead Export Admin and the built-in Administrator is not usable, the
+   guard ("Only a Lead Export Admin can change...") blocks assigning the
+   group. Setting System Parameter `otm_lead_export_guard.allow_settings_assign`
+   = 1 lets Settings users assign for as long as it is on; switch it back
+   to 0 afterwards. Off by default; a soft control (Settings users can edit
+   system parameters), not a hard security boundary.
